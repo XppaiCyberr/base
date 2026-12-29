@@ -164,7 +164,7 @@ CI runs a different subset of checks depending on where a change is in its lifec
 
 The affected-crates scoping on pull requests (via `etc/scripts/local/affected-crates.py`) is why
 `just pr` locally mirrors PR CI, while `just ci` mirrors what the merge queue ultimately requires —
-every affected crate, workspace-wide, before a change reaches `main`. System tests, action tests, and Base Std
+every crate, workspace-wide, before a change reaches `main`. System tests, action tests, and Base Std
 fork tests run in the merge queue rather than on every PR push, and benchmarks run only after merge,
 on `main`, where a regression is fixed in a follow-up PR. Add `ci:system`, `ci:base-std`, `ci:perf`, or `ci:full` to a pull request
 to run the matching suite before merge. The label takes effect on the next push or reopen, not when
